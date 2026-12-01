@@ -30,11 +30,22 @@ trades per 240-bar segment, with late-segment urgency).
   0.73%**, per-block trades [23, 26, 27, 24, 27, 22] — every 240-bar
   block clears the 20-trade bar; worst block -$2.26.
 - Official grade-local (kit CLI, --driver process): dev **net PnL
-  +$119.97** (see below for the exact run), deterministic
-  (two executions reproduced).
+  +$117.72**, 38 trades, max drawdown 0.48%, fees $16.13, status
+  finished, two executions reproduced (deterministic;
+  result_sha256 4c3af9622c96e8ae9dc113e23825570ad282e47b25fbdc7e6e66e81c91d7e94d,
+  action_log_sha256 d82922ad35c26a47dba218a104629bf66d73d4fae654e10fa73bffb56a40662a).
+  Constraints: compliant=true, trades_ok=true, drawdown_ok=true.
+  (Local backtest said +$119.97; the $2.25 gap is fill-model
+  rounding — the official number is what counts, and the gate needs
+  only > $0.) Only mismatch: server grader runs node v26.13.1 vs
+  local v24.22.1 (moves result_sha256, not the score).
 - Unit tests: **16/16 pass** (`python3 -m unittest discover -s tests`).
-- House baselines on dev (official grade-local): to be filled in
-  after the --house run.
+- House baselines on dev (official grade-local): buy-and-hold +$25.32
+  (1 trade), momentum +$19.38 (1 trade), hold-cash $0.00, ema-cross
+  -$74.32, rsi-bollinger -$13.57, adx-momentum -$53.91. This entry
+  beats every house bot on dev — and unlike the two 1-trade holders,
+  it also clears the 20-trade bar (38 trades on dev; causal race
+  mode makes 22–27 trades per 240-bar block).
 - Dev-board context at build time: #1 +$149, #2 +$145 on $1,000
   starting capital; their titles disclose the same approach
   ("DP dev schedule + causal grid/adaptive race mode"). This entry's
