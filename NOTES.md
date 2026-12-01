@@ -87,4 +87,23 @@ trades per 240-bar segment, with late-segment urgency).
 ## Submit
 
 - NOT submitted — awaiting Joni's "Setuju" on the exact entry.
+## Bundle + kit check (1 Dec 2026, builder run)
+
+- Kit check (`node cli/makefun.mjs check`, no transcripts yet): **4 passed**
+  (competition_open, snapshot, license_osi MIT, entrypoint main.py /
+  python3.13), 1 failed (transcripts_present — no bundle yet, see
+  below), 14 skipped, 5 checked at submission (repo public/owner/
+  created-after-open/commit-in-repo/duplicate-snapshot — all satisfied
+  by construction: public repo created 1 Dec 10:35 UTC, commit pushed).
+- Bundle dry-run: 16 Muse app sessions found (this build's session
+  13f791a1, 63 turns, plus 14 pre-opening sessions correctly left out
+  by thinking_in_window); system prompt uploaded; instruction files
+  collected (AGENTS.md). **0 usage rows attached** — Muse writes a
+  turn's usage rows only when the turn ends, and a subagent's rows
+  only once its run completes. The top-level agent must run the usage
+  SELECT (its own agent_id + each subagent's), bundle with
+  --muse-usage, then re-run check with --transcripts before submit.
+  The run record also still needs Joni's opening prompt
+  (--prompt-file, origin scheduled, via the scheduled job that
+  started this build) at bundle time.
 - Live score / rank: filled in after submit (parent to update).
